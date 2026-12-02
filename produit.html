@@ -32,8 +32,11 @@
       <a href="boutique.html" style="font-size:12px; letter-spacing:0.1em; color:var(--ivory-dim);">← Retour à la boutique</a>
 
       <div class="product-detail" style="margin-top:24px;">
-        <div class="product-visual">
-          <div class="picon-wrap" id="product-icon"></div>
+        <div class="product-gallery">
+          <div class="product-visual">
+            <div class="picon-wrap" id="product-icon"></div>
+          </div>
+          <div class="product-thumbs" id="product-thumbs"></div>
         </div>
         <div class="product-info">
           <span class="eyebrow" id="product-eyebrow">LUXORA</span>
@@ -166,9 +169,28 @@
     document.getElementById("page-title").textContent = "LUXORA — " + product.name;
     const iconEl = document.getElementById("product-icon");
     if(product.image){
-      iconEl.innerHTML = `<img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">`;
+      iconEl.innerHTML = `<img id="main-photo" src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">`;
       iconEl.style.width = "100%";
       iconEl.style.height = "100%";
+
+      // Deux photos : une touche sur la petite photo l'affiche en grand
+      const photos = product.images || [product.image];
+      const thumbsEl = document.getElementById("product-thumbs");
+      if(photos.length > 1){
+        photos.forEach((src, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "thumb" + (i === 0 ? " active" : "");
+          b.setAttribute("aria-label", "Voir la photo " + (i + 1));
+          b.innerHTML = `<img src="${src}" alt="${product.name} — photo ${i + 1}">`;
+          b.addEventListener("click", () => {
+            document.getElementById("main-photo").src = src;
+            thumbsEl.querySelectorAll(".thumb").forEach(t => t.classList.remove("active"));
+            b.classList.add("active");
+          });
+          thumbsEl.appendChild(b);
+        });
+      }
     } else {
       iconEl.innerHTML = ICONS[product.icon];
     }
@@ -224,7 +246,8 @@
         nom: name,
         telephone: phone,
         ville: city,
-        commande: `${product.name} x${qty} — Total : ${formatFCFA(product.price*qty)}`
+        commande: `${product.name} x${qty}`,
+        montant: product.price * qty
       });
 
       document.getElementById("order-form").innerHTML = `<div class="form-success"><h4>Commande envoyée ✓</h4><p>Merci ${name} ! Vous serez appelée au ${phone} pour confirmer la livraison à ${city}.</p></div>`;

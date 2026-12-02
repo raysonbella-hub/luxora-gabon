@@ -158,15 +158,15 @@
       let lines = [];
       Object.keys(cartNow).forEach(pid => {
         const p = LUXORA_PRODUCTS[pid];
-        if(p) lines.push(`${p.name} x${cartNow[pid]} (${formatFCFA(p.price * cartNow[pid])})`);
+        if(p) lines.push(`${p.name} x${cartNow[pid]}`);
       });
-      lines.push(`Total : ${formatFCFA(cartTotal())}`);
 
       await submitOrder({
         nom: name,
         telephone: phone,
         ville: city,
-        commande: lines.join(" | ")
+        commande: lines.join(" | "),
+        montant: cartTotal()
       });
 
       document.querySelector(".order-form").innerHTML = `<div class="form-success"><h4>Commande envoyée ✓</h4><p>Merci ${name} ! Vous serez appelée au ${phone} pour confirmer la livraison à ${city}.</p></div>`;
