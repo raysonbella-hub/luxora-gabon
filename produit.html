@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/pixels.js"></script>
 </head>
 <body>
 
@@ -223,6 +224,8 @@
       document.getElementById("recap-total").textContent = formatFCFA(product.price * qty);
     }
     updateRecap();
+    luxoraTrack('view',{ids:[id],name:product.name,value:product.price});
+    ['of-name','of-phone'].forEach(i => document.getElementById(i).addEventListener('focus', () => { if(!window._ic){ window._ic=1; luxoraTrack('checkout',{ids:[id],value:product.price*qty}); } }));
 
     const qtyValue = document.getElementById("qty-value");
     document.getElementById("qty-minus").addEventListener("click", () => { if(qty>1){ qty--; qtyValue.textContent = qty; updateRecap(); } });
@@ -250,6 +253,7 @@
         montant: product.price * qty
       });
 
+      luxoraTrack('order',{ids:[id],value:product.price*qty});
       document.getElementById("order-form").innerHTML = `<div class="form-success"><h4>Commande envoyée ✓</h4><p>Merci ${name} ! Vous serez appelée au ${phone} pour confirmer la livraison à ${city}.</p></div>`;
     });
   }
