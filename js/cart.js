@@ -1,3 +1,6 @@
+// Sécurité : si le script de mesure publicitaire est bloqué (bloqueur de pub, protection du navigateur), la commande doit rester 100 % fonctionnelle.
+if(typeof window.luxoraTrack !== 'function'){ window.luxoraTrack = function(){}; }
+
 // Panier LUXORA — stocké en localStorage (site déployé en dehors de l'aperçu artifact, localStorage fonctionne normalement)
 const CART_KEY = "luxora_cart";
 
